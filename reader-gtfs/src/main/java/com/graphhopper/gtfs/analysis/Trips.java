@@ -95,7 +95,8 @@ public class Trips {
                 StopTime stopTime = tripPointer.stopTimes.get(i);
                 if (stopTime != null) {
                     Map<String, List<TripAtStopTime>> patternBoardings = boardingsForStopByPattern.computeIfAbsent(new GtfsStorage.FeedIdWithStopId(tripPointer.feedId, stopTime.stop_id), k -> new HashMap<>());
-                    List<TripAtStopTime> boardings = patternBoardings.computeIfAbsent(tripPointer.pattern.pattern_id, k -> new ArrayList<>());
+                    // One list per stop position, so a trip that visits a stop twice keeps each list in departure order.
+                    List<TripAtStopTime> boardings = patternBoardings.computeIfAbsent(tripPointer.pattern.pattern_id + "@" + i, k -> new ArrayList<>());
                     boardings.add(new TripAtStopTime(tripPointer.idx, i));
                 }
             }

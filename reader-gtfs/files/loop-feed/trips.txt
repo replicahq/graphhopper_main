@@ -1,0 +1,7 @@
+route_id,service_id,trip_id,trip_headsign,direction_id,block_id,shape_id
+LOOP,FULLW,L0,,0,,
+LOOP,FULLW,L1,,0,,
+LOOP,FULLW,L2,,0,,
+LOOP,FULLW,L3,,0,,
+LOOP,FULLW,L4,,0,,
+LOOP,FULLW,L5,,0,,
